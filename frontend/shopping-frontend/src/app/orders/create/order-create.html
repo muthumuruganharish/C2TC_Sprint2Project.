@@ -1,0 +1,43 @@
+<div class="container mx-auto p-4">
+    <h2 class="text-2xl font-bold mb-4">Create New Order</h2>
+
+    <div class="bg-white shadow-md rounded px-8 pt-6 pb-8 mb-4">
+        <div class="flex gap-4 mb-4 items-end">
+            <div class="flex-grow">
+                <label class="block text-gray-700 text-sm font-bold mb-2">Select Item</label>
+                <select [(ngModel)]="selectedItemId"
+                    class="shadow border rounded w-full py-2 px-3 text-gray-700 leading-tight">
+                    <option [ngValue]="null">-- Select Item --</option>
+                    <option *ngFor="let item of availableItems" [value]="item.id">
+                        {{ item.name }} - ₹{{ item.price }}
+                    </option>
+                </select>
+            </div>
+            <div class="w-24">
+                <label class="block text-gray-700 text-sm font-bold mb-2">Qty</label>
+                <input type="number" [(ngModel)]="selectedQuantity" min="1"
+                    class="shadow border rounded w-full py-2 px-3 text-gray-700">
+            </div>
+            <div>
+                <button (click)="addItemToOrder()"
+                    class="bg-blue-500 text-white font-bold py-2 px-4 rounded hover:bg-blue-700">
+                    Add
+                </button>
+            </div>
+        </div>
+
+        <h3 class="text-lg font-bold mb-2">Order Cart</h3>
+        <ul class="mb-4">
+            <li *ngFor="let item of orderItems; let i = index" class="border-b py-2 flex justify-between">
+                <span>{{ $any(item.item)?.name }} (x{{ item.quantity }})</span>
+                <button (click)="removeItem(i)" class="text-red-500 hover:text-red-700">Remove</button>
+            </li>
+            <li *ngIf="orderItems.length === 0" class="text-gray-500 italic">Cart is empty</li>
+        </ul>
+
+        <button (click)="submitOrder()" [disabled]="orderItems.length === 0"
+            class="bg-green-500 text-white font-bold py-2 px-4 rounded hover:bg-green-700 disabled:opacity-50">
+            Submit Order
+        </button>
+    </div>
+</div>

@@ -1,0 +1,26 @@
+<div class="min-h-screen bg-gray-100 font-sans">
+  <nav class="bg-blue-600 text-white shadow-lg">
+    <div class="container mx-auto px-4">
+      <div class="flex items-center justify-between h-16">
+        <div class="flex items-center">
+          <a routerLink="/" class="text-xl font-bold tracking-wider">Shopping Mall</a>
+        </div>
+        <div class="hidden md:flex space-x-4">
+          <a routerLink="/view-items" routerLinkActive="bg-blue-700"
+            class="px-3 py-2 rounded-md text-sm font-medium hover:bg-blue-500 transition">Items</a>
+          <a routerLink="/add-item" routerLinkActive="bg-blue-700"
+            class="px-3 py-2 rounded-md text-sm font-medium hover:bg-blue-500 transition">Add Item</a>
+          <a routerLink="/create-order" routerLinkActive="bg-blue-700"
+            class="px-3 py-2 rounded-md text-sm font-medium hover:bg-blue-500 transition">New Order</a>
+          <a routerLink="/search-order" routerLinkActive="bg-blue-700"
+            class="px-3 py-2 rounded-md text-sm font-medium hover:bg-blue-500 transition">Search Order</a>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <main class="py-6">
+    <router-outlet></router-outlet>
+  </main>
+
+</div>

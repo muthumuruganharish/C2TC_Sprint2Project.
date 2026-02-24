@@ -1,0 +1,14 @@
+{
+    "configurations": [
+        {
+            "type": "java",
+            "name": "Spring Boot-ShoppingMallApplication<shopping_mall>",
+            "request": "launch",
+            "cwd": "${workspaceFolder}",
+            "mainClass": "com.shopping_mall.ShoppingMallApplication",
+            "projectName": "shopping_mall",
+            "args": "",
+            "envFile": "${workspaceFolder}/.env"
+        }
+    ]
+}
